@@ -1,5 +1,7 @@
 # Orario Supplenze
 
+**Autori:** Enrico Bassi e Liceo Norberto Rosa
+
 Orario Supplenze propone le sostituzioni per i docenti assenti a partire dall'orario delle lezioni, e prepara le comunicazioni per i docenti coinvolti. Funziona nel browser, senza connessione e senza installare niente: i dati restano sul computer.
 
 ## Cosa fa
