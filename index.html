@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orario Supplenze</title>
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nr-barra"><div class="nr-largo">
+  <img src="logo/logo.png" alt="Liceo Norberto Rosa">
+  <span class="nr-filo"></span>
+  <span class="nr-disco" style="--colore:var(--dirigenti)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M14 14h2"/></svg></span>
+  <span class="nr-nome">Orario Supplenze</span>
+  <button type="button" class="nr-bottone nr-fine" id="ricomincia">Ricomincia</button>
+</div></header>
+
+<main class="nr-largo lavoro">
+  <nav aria-label="Fasi">
+    <ol class="nr-passi" id="passi">
+      <li><button type="button" data-passo="1">Orario</button></li>
+      <li><button type="button" data-passo="2">Assenze</button></li>
+      <li><button type="button" data-passo="3">Proposte</button></li>
+      <li><button type="button" data-passo="4">Comunicazioni</button></li>
+    </ol>
+  </nav>
+
+  <div id="avviso" class="nr-messaggio" role="status" hidden></div>
+
+  <!-- 1. Orario -->
+  <section id="passo-1" class="passo">
+    <h1>Orario e impostazioni</h1>
+
+    <div class="blocco">
+      <h2>Orario delle lezioni</h2>
+      <p class="nr-tenue">Il file Excel con una riga per docente e una colonna per ogni ora della settimana. Le celle rosse sono le ore in cui il docente non è in servizio, quelle verdi le compresenze. Un foglio con "sostegno" nel nome è l'orario dei docenti di sostegno.</p>
+      <label class="nr-bottone file">Carica l'orario (.xlsx)<input type="file" id="file-orario" accept=".xlsx"></label>
+      <div id="riepilogo-orario"></div>
+    </div>
+
+    <div class="blocco">
+      <h2>Indirizzi email dei docenti</h2>
+      <p class="nr-tenue">Un file di testo o CSV con una riga per docente: <code>nome;email</code>. Il nome deve essere scritto come nell'orario.</p>
+      <label class="nr-bottone file">Carica gli indirizzi (.csv)<input type="file" id="file-email" accept=".csv,.txt"></label>
+      <div id="riepilogo-email"></div>
+    </div>
+
+    <div class="blocco">
+      <h2>Orari delle ore di lezione</h2>
+      <p class="nr-tenue">Servono per scrivere nelle comunicazioni a che ora inizia e finisce ogni ora, e quando la classe entra o esce.</p>
+      <div class="scorre"><table class="nr-tabella orari" id="tabella-orari"></table></div>
+    </div>
+
+    <div class="blocco">
+      <label class="nr-campo firma">Firma delle comunicazioni
+        <input type="text" id="firma" autocomplete="off">
+        <small>Per esempio: Il collaboratore del dirigente scolastico</small>
+      </label>
+    </div>
+
+    <div class="blocco">
+      <h2>Copia dei dati</h2>
+      <p class="nr-tenue">Tutto resta in questo browser, su questo computer. Per spostarti su un altro computer o tenere una copia di sicurezza, salva un file e poi ripristinalo.</p>
+      <div class="riga">
+        <button type="button" class="nr-bottone" id="salva-copia">Salva una copia dei dati</button>
+        <label class="nr-bottone file">Ripristina una copia<input type="file" id="file-copia" accept=".json"></label>
+        <button type="button" class="nr-bottone grave" id="cancella-tutto">Cancella tutti i dati</button>
+      </div>
+    </div>
+
+    <div class="azioni"><button type="button" class="nr-bottone primario" data-vai="2">Vai alle assenze</button></div>
+  </section>
+
+  <!-- 2. Assenze -->
+  <section id="passo-2" class="passo" hidden>
+    <h1>Assenze</h1>
+    <div class="blocco">
+      <label class="nr-campo data">Giorno da organizzare
+        <input type="date" id="data">
+        <small id="giorno-settimana"></small>
+      </label>
+    </div>
+
+    <div class="blocco">
+      <h2>Docenti assenti</h2>
+      <form id="form-docente" class="modulo">
+        <label class="nr-campo">Docente<select id="ass-docente" required></select></label>
+        <label class="nr-campo">Dal<input type="date" id="ass-docente-dal" required></label>
+        <label class="nr-campo">Al<input type="date" id="ass-docente-al"></label>
+        <label class="nr-campo">Dalla<select id="ass-docente-da"></select></label>
+        <label class="nr-campo">Alla<select id="ass-docente-a"></select></label>
+        <button type="submit" class="nr-bottone">Aggiungi il docente</button>
+      </form>
+      <div id="elenco-docenti"></div>
+    </div>
+
+    <div class="blocco">
+      <h2>Classi assenti</h2>
+      <p class="nr-tenue">Gite, uscite didattiche, stage: i docenti che avrebbero avuto la classe diventano disponibili.</p>
+      <form id="form-classe" class="modulo">
+        <label class="nr-campo">Classe<select id="ass-classe" required></select></label>
+        <label class="nr-campo">Dal<input type="date" id="ass-classe-dal" required></label>
+        <label class="nr-campo">Al<input type="date" id="ass-classe-al"></label>
+        <label class="nr-campo">Dalla<select id="ass-classe-da"></select></label>
+        <label class="nr-campo">Alla<select id="ass-classe-a"></select></label>
+        <label class="nr-campo">Motivo<input type="text" id="ass-classe-motivo" placeholder="Gita, uscita…"></label>
+        <button type="submit" class="nr-bottone">Aggiungi la classe</button>
+      </form>
+      <div id="elenco-classi"></div>
+    </div>
+
+    <div class="azioni"><button type="button" class="nr-bottone primario" data-vai="3">Calcola le proposte</button></div>
+  </section>
+
+  <!-- 3. Proposte -->
+  <section id="passo-3" class="passo" hidden>
+    <h1>Proposte di sostituzione</h1>
+    <p class="nr-tenue" id="sottotitolo-proposte"></p>
+    <div id="esito-calcolo"></div>
+    <details class="legenda">
+      <summary>Come vengono scelte le proposte</summary>
+      <ol>
+        <li><strong>Uscita anticipata o ingresso posticipato</strong> quando l'ora scoperta è l'ultima o la prima della classe. L'ingresso posticipato solo per i giorni successivi a oggi.</li>
+        <li><strong>Spostamento dell'ultima ora</strong>: il docente che ha la classe all'ultima ora la anticipa nell'ora scoperta e la classe esce prima. Serve la conferma del docente.</li>
+        <li><strong>Spostamento della prima ora</strong>: come sopra con la prima ora, e la classe entra dopo. Solo per i giorni successivi a oggi. Serve la conferma del docente.</li>
+        <li><strong>Docente disponibile</strong>: la sua classe è assente. Basta comunicarlo.</li>
+        <li><strong>Ora di potenziamento</strong> (P nell'orario). Basta comunicarlo.</li>
+        <li><strong>Ora libera in straordinario</strong>: da limitare, prima chi ne ha fatte meno nel mese. Serve la conferma del docente.</li>
+      </ol>
+      <p>Il calcolo considera tutte le ore scoperte insieme: lo stesso docente non viene usato due volte nella stessa ora e si cerca la combinazione con meno richieste e meno straordinari. Se cambi una proposta, la tua scelta resta fissa e il resto viene ricalcolato.</p>
+    </details>
+    <div id="proposte"></div>
+    <div id="note-giorno"></div>
+    <div class="azioni">
+      <button type="button" class="nr-bottone" id="ricalcola">Ricalcola da capo</button>
+      <button type="button" class="nr-bottone primario" data-vai="4">Approva le proposte</button>
+    </div>
+  </section>
+
+  <!-- 4. Comunicazioni -->
+  <section id="passo-4" class="passo" hidden>
+    <h1>Comunicazioni</h1>
+    <p class="nr-tenue" id="sottotitolo-comunicazioni"></p>
+    <div class="blocco">
+      <div class="riga intestazione"><h2>Tabella dei cambiamenti</h2><button type="button" class="nr-bottone" id="stampa">Stampa la tabella</button></div>
+      <div class="scorre" id="tabella-cambiamenti"></div>
+      <div id="avvisi-classi"></div>
+    </div>
+    <div class="blocco">
+      <h2>Messaggi ai docenti</h2>
+      <p class="nr-tenue">Puoi correggere il testo prima di inviarlo. "Apri nella posta" prepara il messaggio nel tuo programma di posta: lo invii tu da lì.</p>
+      <div id="messaggi"></div>
+    </div>
+    <div class="blocco">
+      <h2>Storico del mese</h2>
+      <p class="nr-tenue">Registra le sostituzioni confermate: lo storico serve a distribuire gli straordinari tra i docenti.</p>
+      <div id="storico"></div>
+      <div class="riga">
+        <button type="button" class="nr-bottone" id="esporta-storico">Esporta lo storico (.csv)</button>
+        <button type="button" class="nr-bottone grave" id="svuota-storico">Svuota lo storico</button>
+      </div>
+    </div>
+    <div class="azioni"><button type="button" class="nr-bottone primario" id="registra">Registra nello storico</button></div>
+  </section>
+</main>
+
+<script src="xlsx.js"></script>
+<script src="logica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

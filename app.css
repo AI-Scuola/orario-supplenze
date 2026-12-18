@@ -1,0 +1,76 @@
+/* Solo ciò che è specifico di Orario Supplenze: i valori comuni stanno in stile.css */
+
+.lavoro { padding-block: 1.5rem 3rem; }
+.passo { display: grid; gap: 2rem; margin-top: 2rem; }
+.passo > div:empty { display: none; }
+.blocco { display: grid; gap: .75rem; }
+.blocco > p { margin: 0; }
+.riga { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.riga.intestazione { justify-content: space-between; }
+.azioni { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; padding-top: 1rem; border-top: 3px solid var(--filo); }
+.scorre { overflow-x: auto; }
+code { font-family: var(--codice); }
+
+/* Ricomincia nella barra */
+.nr-barra .nr-fine { flex: none; }
+
+/* Passi cliccabili */
+.nr-passi button { padding: .25rem .5rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline transparent; }
+.nr-passi button:hover { text-decoration-color: currentColor; }
+
+/* Bottone che apre la scelta del file */
+.nr-bottone.file { position: relative; justify-self: start; }
+.nr-bottone.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.nr-bottone.file:focus-within { outline: 3px solid var(--fuoco); outline-offset: 3px; }
+
+.nr-campo.firma, .nr-campo.data { max-width: 28rem; }
+
+/* Moduli delle assenze */
+.modulo { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; align-items: end; }
+.modulo .nr-campo:first-child { grid-column: span 2; }
+
+/* Orari delle ore */
+.orari input { width: 7rem; min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); font-variant-numeric: tabular-nums; }
+.orari th:first-child { width: 5rem; }
+
+.nr-tabella td.ora, .nr-tabella th.ora { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nr-tabella select { width: 100%; min-width: 16rem; min-height: 2.75rem; padding: .375rem .5rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); background: #fff; }
+.nr-tabella tr.bloccata td { background: var(--velo); }
+.nr-tabella .azioni-riga { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nr-tabella .nr-bottone { min-height: 2.75rem; padding-inline: .75rem; }
+
+/* Che cosa serve per ogni proposta */
+.etichetta { display: inline-block; padding: .125rem .5rem; border-radius: var(--raggio); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.etichetta.comunicazione { background: var(--riuscito-fondo); color: var(--riuscito); }
+.etichetta.conferma { background: var(--attenzione-fondo); color: var(--attenzione); }
+.etichetta.famiglie { background: var(--velo); color: var(--petrolio); }
+.etichetta.nessuna { background: var(--errore-fondo); color: var(--errore); }
+
+.assente { display: grid; gap: .5rem; margin-bottom: 1.5rem; }
+.assente h2 { font-size: 1.25rem; }
+.piccolo { font-size: .9375rem; }
+
+.elenco { margin: 0; padding: 0; list-style: none; }
+.elenco li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid var(--filo); }
+.elenco li.fuori { color: var(--tenue); }
+
+.legenda summary { color: var(--petrolio); font-weight: 600; cursor: pointer; }
+.legenda ol { padding-left: 1.25rem; }
+.legenda li { margin-bottom: .375rem; }
+
+/* Messaggi ai docenti */
+.messaggio { display: grid; gap: .75rem; padding: 1.25rem 0; border-bottom: 3px solid var(--filo); }
+.messaggio header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.messaggio h3 { margin-right: auto; }
+.messaggio textarea { width: 100%; min-height: 12rem; padding: .75rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); line-height: 1.5; resize: vertical; }
+.messaggio .oggetto { margin: 0; }
+
+@media (max-width: 40rem) {
+  .modulo .nr-campo:first-child { grid-column: auto; }
+  .nr-tabella select { min-width: 12rem; }
+}
+
+@media print {
+  .nr-passi, .azioni, #avviso, .passo:not(#passo-4), #passo-4 > :not(.blocco:first-of-type), #passo-4 > p, .riga.intestazione .nr-bottone { display: none !important; }
+  #passo-4 { display: grid !important; }
+}
