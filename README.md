@@ -50,3 +50,13 @@ I file con dati veri (orario, indirizzi, copie) tienili nella cartella `dati-loc
 - `stile.css`, `font/` e `logo/` vengono dall'[immagine coordinata](https://github.com/AI-Scuola/aiascuola/tree/main/immagine-coordinata).
 - Test: `node --test test/`
 - Orario di esempio: `python esempio/crea-esempio.py`
+
+## Licenza e crediti
+
+Copyright © 2026 Enrico Bassi e Liceo Norberto Rosa.
+
+Orario Supplenze è software libero, distribuito con licenza [EUPL-1.2](LICENSE) (European Union Public Licence): puoi usarlo, modificarlo e ridistribuirlo. Se distribuisci una versione modificata, o la fai usare ad altri in rete, devi renderne disponibile il codice con la stessa licenza o con una compatibile. Il programma è fornito senza garanzie. Il testo ufficiale in italiano è su [Joinup](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+
+La licenza non riguarda il logo del Liceo Norberto Rosa, né i componenti di terzi, che mantengono le proprie:
+
+- Carattere Titillium Web: SIL Open Font License, testo in `font/LICENZA-OFL.txt`.
